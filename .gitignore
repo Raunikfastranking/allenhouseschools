@@ -1,0 +1,31 @@
+# OS / editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# IDE
+.idea/
+.vscode/
+*.sublime-*
+
+# Dependencies (if composer/npm are added later)
+/vendor/
+/node_modules/
+
+# Env / secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Backups & temp
+*.bak
+*.swp
+*.tmp
+*.old
+backup/
+cache/
+
+# Uploads (uncomment if user uploads shouldn't be tracked)
+# /uploads/
