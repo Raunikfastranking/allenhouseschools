@@ -100,6 +100,7 @@
         const toggles = document.querySelectorAll('input[type="checkbox"]');
 
         toggles.forEach((toggle) => {
+            if (toggle.closest('#ee-form-24')) return;
             toggle.addEventListener('change', function () {
                 if (this.checked) {
                     toggles.forEach((otherToggle) => {
@@ -155,209 +156,77 @@
     });
 </script>
 
+<script src="https://eeconfigstaticfiles.blob.core.windows.net/staticfiles/superhouseeducation/ee-form-widget/form-24/widget.js"></script>
 <script>
-    document.addEventListener("DOMContentLoaded", function () {
-        const branchSelect = document.getElementById("branchSelect");
-        const schoolSelect = document.getElementById("schoolSelect");
-        const gradeSelect = document.getElementById("gradeSelect");
-
-        // Data mapping
-        const data = {
-            allenkids: {
-                "Allen Kids Bareilly": ["Playgroup 1", "Playgroup 2", "Nursery", "Prep", "Class 1", "Class 2", "Class 3", "DayCare"],
-                "Allen Kids Swaroop Nagar": ["Toddler", "Nursery", "Playgroup 1", "Playgroup 2", "Nursery", "Prep"],
-                "Allen Kids Mukherji Vihar": ["Playgroup 1", "Playgroup 2", "Nursery", "Prep", "Class 1", "Class 2", "DayCare"],
-                "Allen Kids Kakadeo": ["Toddler", "Playgroup 1", "Playgroup 2", "Nursery", "Prep", "Class 1"]
-            },
-            aps: {
-                "APS Agra": ["Playgroup 1", "Playgroup 2", "Nursery", "Prep", "I", "II", "III", "IV", "V", "VI", "VII", "VIII"],
-                "APS Ghaziabad": ["Playgroup 1", "Playgroup 2", "Nursery", "Prep", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"],
-                "APS Jhansi": ["Playgroup 1", "Playgroup 2", "Nursery", "Prep", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"],
-                "APS Khalasiline": ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"],
-                "APS Lucknow": ["Playgroup 1", "Playgroup 2", "Nursery", "Prep", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"],
-                "APS Rooma": ["Playgroup 2", "Nursery", "Prep", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"],
-                "APS Panki": ["Playgroup", "Nursery", "Prep", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"]
-            },
-            dps: {
-                "DPS Gomtinagar Sr.": ["Playgroup", "Nursery", "Prep", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"],
-                "DPS Bareilly": ["Playgroup", "Nursery", "Prep", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"],
-                "DPS Gomtinagar Jr.": ["Playgroup", "Nursery", "Prep", "I", "II", "III"],
-                "DPS Amrapali": ["Playgroup", "Nursery", "Prep", "I", "II", "III", "IV", "V", "VI", "VII", "VIII"],
-                "DPS Eldeco": ["Playgroup", "Nursery", "Prep", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"],
-                "DPS Indiranagar": ["Pre Nursery", "Nursery", "Prep", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"],
-                "DPS Kalyanpur": ["Playgroup", "Nursery", "Prep", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"],
-                "DPS Saharanpur": ["Playgroup", "Nursery", "Prep", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"],
-                "DPS Unnao": ["Playgroup", "Nursery", "Prep", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"],
-                "DPS Jankipuram": ["Playgroup", "Nursery", "Prep", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"]
+    (function () {
+        function closeEnquiryPopup() {
+            var popup = document.getElementById('popupForm');
+            if (popup && !popup.classList.contains('hidden')) {
+                popup.classList.add('hidden');
             }
-        };
+        }
 
-        // Populate Schools when Branch changes
-        branchSelect.addEventListener("change", function () {
-            const branch = this.value;
-            schoolSelect.innerHTML = `<option value="" disabled selected>Select School</option>`;
-            gradeSelect.innerHTML = `<option value="" disabled selected>Select Grade</option>`;
-            gradeSelect.disabled = true;
+        function isThankYouVisible(node) {
+            if (!node || node.nodeType !== 1) return false;
+            var text = (node.textContent || '').replace(/\s+/g, ' ').trim();
+            if (!/Thank You for Enquiring/i.test(text)) return false;
+            var style = window.getComputedStyle(node);
+            if (style.display === 'none' || style.visibility === 'hidden') return false;
+            return true;
+        }
 
-            if (branch && data[branch]) {
-                Object.keys(data[branch]).forEach(school => {
-                    const option = document.createElement("option");
-                    option.value = school;
-                    option.textContent = school;
-                    schoolSelect.appendChild(option);
-                });
-                schoolSelect.disabled = false;
-            } else {
-                schoolSelect.disabled = true;
+        function checkForThankYou(root) {
+            var scope = root && root.querySelectorAll ? root : document;
+            var candidates = scope.querySelectorAll
+                ? scope.querySelectorAll('.modal, .modal-content, .ee-form-widget, [class*="thank"], [class*="success"], body > div')
+                : [];
+            for (var i = 0; i < candidates.length; i++) {
+                if (isThankYouVisible(candidates[i])) {
+                    closeEnquiryPopup();
+                    return true;
+                }
+            }
+            if (root && isThankYouVisible(root)) {
+                closeEnquiryPopup();
+                return true;
+            }
+            return false;
+        }
+
+        var observer = new MutationObserver(function (mutations) {
+            for (var i = 0; i < mutations.length; i++) {
+                var mutation = mutations[i];
+                if (mutation.addedNodes && mutation.addedNodes.length) {
+                    for (var j = 0; j < mutation.addedNodes.length; j++) {
+                        if (checkForThankYou(mutation.addedNodes[j])) return;
+                    }
+                }
+                if (mutation.type === 'characterData' || mutation.type === 'childList') {
+                    if (checkForThankYou(mutation.target)) return;
+                }
             }
         });
 
-        // Populate Grades when School changes
-        schoolSelect.addEventListener("change", function () {
-            const branch = branchSelect.value;
-            const school = this.value;
-            gradeSelect.innerHTML = `<option value="" disabled selected>Select Grade</option>`;
-
-            if (school && data[branch][school]) {
-                data[branch][school].forEach(grade => {
-                    const option = document.createElement("option");
-                    option.value = grade;
-                    option.textContent = grade;
-                    gradeSelect.appendChild(option);
-                });
-                gradeSelect.disabled = false;
-            } else {
-                gradeSelect.disabled = true;
-            }
-        });
-    });
-</script>
-
-<script>
-    // Validation regex patterns
-    const nameRegex = /^[A-Za-z\s]+$/;
-    const mobileRegex = /^[6-9]\d{9}$/;
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    const pincodeRegex = /^[1-9][0-9]{5}$/;
-
-    // Error elements
-    const studentError = document.getElementById("student-error");
-    const parentError = document.getElementById("parent-error");
-    const mobileError = document.getElementById("mobile-error");
-    const emailError = document.getElementById("email-error");
-    const pincodeError = document.getElementById("pincode-error");
-
-
-    document.getElementById("estudent_name").addEventListener("input", function () {
-        studentError.classList.toggle("hidden", !this.value || nameRegex.test(this.value));
-    });
-
-    document.getElementById("eparent_name").addEventListener("input", function () {
-        parentError.classList.toggle("hidden", !this.value || nameRegex.test(this.value));
-    });
-
-    document.getElementById("emobile").addEventListener("input", function () {
-        this.value = this.value.replace(/\D/g, '').slice(0, 10);
-        mobileError.classList.toggle("hidden", !this.value || mobileRegex.test(this.value));
-    });
-
-    document.getElementById("eemail").addEventListener("input", function () {
-        this.value = this.value.toLowerCase();
-        emailError.classList.toggle("hidden", !this.value || emailRegex.test(this.value));
-    });
-
-    document.getElementById("epincode").addEventListener("input", function () {
-        this.value = this.value.replace(/\D/g, '').slice(0, 6);
-        pincodeError.classList.toggle("hidden", !this.value || pincodeRegex.test(this.value));
-    });
-
-    // Submit Validation
-    document.getElementById("enquiryForm").addEventListener("submit", function (e) {
-        e.preventDefault();
-        const submitBtn = document.getElementById("submitBtn");
-        submitBtn.disabled = true;
-        submitBtn.textContent = "Submitting...";
-
-        // Inputs
-        const egrade = document.getElementById("gradeSelect").value.trim();
-        const estudent_name = document.getElementById("estudent_name").value.trim();
-        const eparent_name = document.getElementById("eparent_name").value.trim();
-        const emobile = document.getElementById("emobile").value.trim();
-        const eemail = document.getElementById("eemail").value.trim();
-        const ecity = document.getElementById("ecity").value.trim();
-        const epincode = document.getElementById("epincode").value.trim();
-
-
-        let isValid = true;
-
-        if (!nameRegex.test(estudent_name)) {
-            studentError.textContent = "Only letters and spaces allowed.";
-            isValid = false;
-        }
-
-        if (!nameRegex.test(eparent_name)) {
-            parentError.textContent = "Only letters and spaces allowed.";
-            isValid = false;
-        }
-
-        if (!mobileRegex.test(emobile)) {
-            mobileError.classList.remove("hidden");
-            isValid = false;
-        }
-
-        if (!emailRegex.test(eemail)) {
-            emailError.classList.remove("hidden");
-            isValid = false;
-        }
-
-        if (!pincodeRegex.test(epincode)) {
-            pincodeError.classList.remove("hidden");
-            isValid = false;
-        }
-
-        if (!isValid) return; // STOP submission if any field is invalid
-
-        // API Payload
-        const payload = {
-            grade: egrade,
-            studentName: estudent_name,
-            parentName: eparent_name,
-            mobile: emobile,
-            email: eemail,
-            city: ecity,
-            pincode: epincode,
-            source: 'website',
-            source_type: 'organic'
-        };
-
-        fetch("https://allenhouseadmin.fastranking.tech/api/save-enqury-form/SCLID000007", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                "Accept": "application/json"
-            },
-            body: JSON.stringify(payload)
-        })
-            .then(response => {
-                if (!response.ok) throw new Error("Error: " + response.statusText);
-                return response.json();
-            })
-            .then(data => {
-                if (data && data.success === false) throw new Error(data.message || "Submission failed");
-                document.getElementById("esuccessPopup").classList.remove("hidden");
-                closePopup()
-                setTimeout(() => {
-                    document.getElementById("esuccessPopup").classList.add("hidden");
-                }, 3000);
-                document.getElementById("enquiryForm").reset();
-            })
-            .catch(error => {
-                alert(error.message || "There was an error submitting the form.");
-                console.error("Error:", error);
-            })
-            .finally(() => {
-                submitBtn.disabled = false;
-                submitBtn.textContent = "Submit";
+        document.addEventListener('DOMContentLoaded', function () {
+            observer.observe(document.body, {
+                childList: true,
+                subtree: true,
+                characterData: true
             });
-    });
+
+            document.addEventListener('click', function (e) {
+                var btn = e.target.closest('button, input[type="submit"], .btn-submit');
+                if (!btn) return;
+                if (!btn.closest('#ee-form-24') && !btn.closest('.ee-form-widget')) return;
+                // After ExtraaEdge finishes submit UI, thank-you usually appears shortly
+                var tries = 0;
+                var timer = setInterval(function () {
+                    tries += 1;
+                    if (checkForThankYou(document.body) || tries >= 20) {
+                        clearInterval(timer);
+                    }
+                }, 250);
+            }, true);
+        });
+    })();
 </script>
