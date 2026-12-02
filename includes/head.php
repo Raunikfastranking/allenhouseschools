@@ -1,5 +1,6 @@
 <link rel="stylesheet" href="assets/css/styles.css?v=0.07">
 <link rel="stylesheet" href="assets/css/responsive.css?v=0.025">
+<link rel="stylesheet" href="assets/css/enquiry-popup.css?v=0.07">
 <link rel="icon" type="image/x-icon" href="https://myschool-assets.s3.ap-south-1.amazonaws.com/uploads/ZORSdJXNGlZAVQJ4ZNWZsMEVZ1thgvBkL8JeOSXH.png">
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="assets/js/wind.js"></script>

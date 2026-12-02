@@ -88,95 +88,15 @@
 </div>
 
 <div id="popupForm" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-[9998]">
-    <div class="bg-white p-6 rounded-2xl shadow-2xl w-full max-w-md relative">
-        <!-- Close Button -->
-        <button id="closePopup" class="absolute top-3 right-3 text-gray-500 hover:text-red-500 text-xl font-bold">
+    <div class="enquiry-popup-panel modal bg-white p-6 rounded-2xl shadow-2xl relative">
+        <button id="closePopup" class="absolute top-3 right-3 z-10 text-gray-500 hover:text-red-500 text-xl font-bold"
+            type="button" aria-label="Close enquiry form">
             &times;
         </button>
-
-        <h2 class="text-2xl font-semibold mb-4">Enquiry Form</h2>
-        <form class="space-y-4" id="enquiryForm" action="" method="POST">
-
-
-            <!-- Branch Selection -->
-            <div>
-                <select id="branchSelect" class="w-full border border-gray-300 p-2 rounded-md text-gray-500" required>
-                    <option value="" disabled selected>Select Branch</option>
-                    <option value="allenkids">Allen Kids</option>
-                    <option value="aps">APS</option>
-                    <option value="dps">DPS</option>
-                </select>
-            </div>
-
-            <!-- School Selection -->
-            <div>
-                <select id="schoolSelect" class="w-full border border-gray-300 p-2 rounded-md text-gray-500" disabled
-                    required>
-                    <option value="" disabled selected>Select School</option>
-                </select>
-            </div>
-
-            <!-- Grade Selection -->
-            <div>
-                <select id="gradeSelect" class="w-full border border-gray-300 p-2 rounded-md text-gray-500" disabled
-                    required>
-                    <option value="" disabled selected>Select Grade</option>
-                </select>
-            </div>
-
-            <div>
-                <input type="text" name="student-name" id="estudent_name" placeholder="Student Name"
-                    class="w-full border border-gray-300 p-2 rounded-md" required>
-                <span id="student-error" class="text-red-500 text-sm mt-1 hidden">Only letters and spaces
-                    allowed.</span>
-            </div>
-
-            <div>
-                <input type="text" name="parent-name" id="eparent_name" placeholder="Parents Name"
-                    class="w-full border border-gray-300 p-2 rounded-md" required>
-                <span id="parent-error" class="text-red-500 text-sm mt-1 hidden">Only letters and spaces allowed.</span>
-            </div>
-
-            <div>
-                <input type="text" name="mobile" id="emobile" placeholder="Mobile No."
-                    class="w-full border border-gray-300 p-2 rounded-md" required maxlenth="10">
-                <span id="mobile-error" class="text-red-500 text-sm mt-1 hidden">Please enter valid phone number</span>
-            </div>
-
-            <div>
-                <input type="text" name="email" id="eemail" placeholder="E-mail"
-                    class="w-full border border-gray-300 p-2 rounded-md" required>
-                <span id="email-error" class="text-red-500 text-sm mt-1 hidden">Please enter a valid email
-                    address.</span>
-            </div>
-
-            <div>
-                <input type="text" name="city" id="ecity" placeholder="City"
-                    class="w-full border border-gray-300 p-2 rounded-md"
-                    oninput="this.value = this.value.replace(/[^a-zA-Z\s]/g, '')" required>
-            </div>
-
-            <!-- Pincode -->
-            <div>
-                <input type="text" name="pincode" id="epincode" placeholder="Enter your Pincode"
-                    class="w-full border border-gray-300 p-2 rounded-md" maxlength="6"
-                    oninput="this.value=this.value.replace(/\D/g,'')" required>
-                <span id="pincode-error" class="text-red-500 text-sm hidden">Please enter a valid Pincode.</span>
-            </div>
-
-
-            <div class="flex items-start gap-2">
-                <input type="checkbox" id="popupCheckbox" required />
-                <label for="popupCheckbox" class="text-sm">I agree to <a href="termsandconditions"
-                        class="text-blue-600 underline">Terms
-                        and Conditions</a>.</label>
-                <span id="checkboxError" class="text-red-500 text-sm hidden">You must agree to the terms and
-                    conditions.</span>
-            </div>
-
-            <button type="submit" id="submitBtn"
-                class="w-full py-2 bg-blue-main text-white rounded-md hover:[#FED72B] transition">Submit</button>
-        </form>
+        <h2 class="text-2xl font-semibold mb-4 pr-8">Enquiry Form</h2>
+        <div class="enquiry-popup-body">
+            <div id="ee-form-24"></div>
+        </div>
     </div>
 </div>
 
